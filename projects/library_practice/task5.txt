@@ -1,0 +1,7 @@
+-- 5. «Хочу прочитать»: три самые ранние книги из общего каталога.
+INSERT INTO book_selection (book_id)
+SELECT id
+FROM library.books
+ORDER BY publication_year, id
+LIMIT 3
+ON CONFLICT (book_id) DO NOTHING;
